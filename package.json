@@ -1,0 +1,13 @@
+{
+  "name": "tahaha-ai",
+  "version": "1.0.0",
+  "description": "Web AI chat menggunakan ZenMux API, siap deploy ke Netlify.",
+  "private": true,
+  "scripts": {
+    "dev": "netlify dev",
+    "build": "echo 'No build step needed - static site + functions'"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tahaha AI</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">🤖</span>
+        <div>
+          <h1>Tahaha AI</h1>
+          <p class="sub">Powered by ZenMux</p>
+        </div>
+      </div>
+      <div class="model-picker">
+        <label for="model">Model</label>
+        <select id="model">
+          <option value="z-ai/glm-5.2-free">z-ai/glm-5.2-free</option>
+          <option value="openai/gpt-4o-mini">openai/gpt-4o-mini</option>
+          <option value="anthropic/claude-3.5-sonnet">anthropic/claude-3.5-sonnet</option>
+          <option value="google/gemini-2.0-flash">google/gemini-2.0-flash</option>
+        </select>
+      </div>
+    </header>
+
+    <main id="chat" class="chat">
+      <div class="msg bot">
+        <div class="avatar">🤖</div>
+        <div class="bubble">Halo! Saya Tahaha AI. Tanyakan apa saja kepada saya. 👋</div>
+      </div>
+    </main>
+
+    <form id="form" class="composer">
+      <textarea id="input" rows="1" placeholder="Tulis pesan... (Enter untuk kirim, Shift+Enter baris baru)" autocomplete="off"></textarea>
+      <button id="send" type="submit" title="Kirim">➤</button>
+    </form>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

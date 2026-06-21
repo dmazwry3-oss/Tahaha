@@ -1,9 +1,15 @@
 // Netlify serverless function: proxy ke ZenMux API.
-// API key disimpan sebagai environment variable ZENMUX_API_KEY di Netlify,
-// jadi TIDAK pernah terekspos ke browser/frontend.
+// Key dibaca dari environment variable ZENMUX_API_KEY (PRIORITAS, lebih aman).
+// Jika env var tidak ada, dipakai FALLBACK_API_KEY di bawah.
+//
+// PERINGATAN: Menaruh key langsung di kode berarti key ikut tersimpan di repo
+// GitHub. Pastikan repo PRIVATE. Lebih aman pakai environment variable di Netlify.
 
 const ZENMUX_BASE_URL = "https://zenmux.ai/api/v1";
 const DEFAULT_MODEL = "z-ai/glm-5.2-free";
+
+// Ganti dengan API key kamu (sebaiknya key yang sudah di-rotate):
+const FALLBACK_API_KEY = "sk-ai-v1-2b9f374e3d3094acad69ed834e5d4fd18f4ca95ff5c4460dac8a0a655001183b";
 
 exports.handler = async (event) => {
   const corsHeaders = {
@@ -26,14 +32,14 @@ exports.handler = async (event) => {
     };
   }
 
-  const apiKey = process.env.ZENMUX_API_KEY;
+  const apiKey = process.env.ZENMUX_API_KEY || FALLBACK_API_KEY;
   if (!apiKey) {
     return {
       statusCode: 500,
       headers: corsHeaders,
       body: JSON.stringify({
         error:
-          "ZENMUX_API_KEY belum diset. Tambahkan di Netlify > Site settings > Environment variables.",
+          "API key tidak ditemukan. Set ZENMUX_API_KEY atau isi FALLBACK_API_KEY di chat.js.",
       }),
     };
   }
